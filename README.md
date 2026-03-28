@@ -347,28 +347,6 @@ docker run -p 8000:8000 \
 
 ---
 
-## Using the Fine-Tuned Model
-
-The fine-tuned LoRA adapter is saved in `models/finsight-llama/`. To load it for direct inference:
-
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from peft import PeftModel
-import torch
-
-base_model = AutoModelForCausalLM.from_pretrained(
-    "meta-llama/Llama-3.2-3B-Instruct",
-    torch_dtype=torch.float16,
-    device_map="auto"
-)
-
-model = PeftModel.from_pretrained(base_model, "models/finsight-llama")
-tokenizer = AutoTokenizer.from_pretrained("models/finsight-llama")
-```
-
-The agent uses Ollama for faster local inference. The fine-tuned adapter can be swapped in by replacing the LLM initialization in `agent/graph.py`.
-
----
 
 ## Documents in Knowledge Base
 
@@ -413,10 +391,3 @@ FinSight: Apple (AAPL) is currently trading at $234.07...
 
 ---
 
-## Author
-
-**Omar Adel** — AI/ML Engineer
-
-- GitHub: [omaradel227](https://github.com/omaradel227)
-- LinkedIn: [omar-adel-252a19298](https://linkedin.com/in/omar-adel-252a19298)
-- Email: o.gamalabbas@gmail.com
